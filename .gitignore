@@ -1,0 +1,16 @@
+# Build artifacts and temporary files
+build/
+*.o
+*.obj
+*.out
+*.d
+*.pdb
+*.ilk
+*.tmp
+
+# Code Runner temporary files
+tempCodeRunnerFile.*
+
+# OS / Editor clutter
+.DS_Store
+Thumbs.db

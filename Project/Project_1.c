@@ -1,5 +1,5 @@
-// C program for the above approach
-#include <math.h>
+// C program for Stone, Paper, Scissor Game
+#include <ctype.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
@@ -7,84 +7,75 @@
 // Function to implement the game
 int game(char you, char computer)
 {
-  // If both the user and computer
-  // has choose the same thing
+  // If both the user and computer choose the same thing
   if (you == computer)
     return -1;
 
-  // If user's choice is stone and
-  // computer's choice is paper
+  // If user's choice is stone and computer's choice is paper
   if (you == 's' && computer == 'p')
     return 0;
 
-  // If user's choice is paper and
-  // computer's choice is stone
-  else if (you == 'p' && computer == 's')
+  // If user's choice is paper and computer's choice is stone
+  if (you == 'p' && computer == 's')
     return 1;
 
-  // If user's choice is stone and
-  // computer's choice is scissor
+  // If user's choice is stone and computer's choice is scissor
   if (you == 's' && computer == 'z')
     return 1;
 
-  // If user's choice is scissor and
-  // computer's choice is stone
-  else if (you == 'z' && computer == 's')
+  // If user's choice is scissor and computer's choice is stone
+  if (you == 'z' && computer == 's')
     return 0;
 
-  // If user's choice is paper and
-  // computer's choice is scissor
+  // If user's choice is paper and computer's choice is scissor
   if (you == 'p' && computer == 'z')
     return 0;
 
-  // If user's choice is scissor and
-  // computer's choice is paper
-  else if (you == 'z' && computer == 'p')
+  // If user's choice is scissor and computer's choice is paper
+  if (you == 'z' && computer == 'p')
     return 1;
+
+  // Invalid user choice
+  return -2;
 }
 
 // Driver Code
 int main()
 {
-  // Stores the random number
   int n;
+  char you, computer;
+  int result;
 
-  char you, computer, result;
+  // Seed random number generator
+  srand((unsigned int)time(NULL));
 
-  // Chooses the random number
-  // every time
-  srand(time(NULL));
-
-  // Make the random number less
-  // than 100, divided it by 100
+  // Generate random number in [0, 99]
   n = rand() % 100;
 
-  // Using simple probability 100 is
-  // roughly divided among stone,
-  // paper, and scissor
   if (n < 33)
-
-    // s is denoting Stone
-    computer = 's';
-
-  else if (n > 33 && n < 66)
-
-    // p is denoting Paper
-    computer = 'p';
-
-  // z is denoting Scissor
+    computer = 's'; // Stone
+  else if (n < 66)
+    computer = 'p'; // Paper
   else
-    computer = 'z';
+    computer = 'z'; // Scissor
 
   printf("\n\n\n\n\t\t\t\tEnter s for STONE, p for PAPER and z for SCISSOR\n\t\t\t\t\t\t\t");
 
-  // input from the user
-  scanf("%c", &you);
+  if (scanf(" %c", &you) != 1)
+  {
+    printf("\n\n\t\t\t\tInvalid input!\n");
+    return 1;
+  }
+  you = (char)tolower((unsigned char)you);
 
-  // Function Call to play the game
   result = game(you, computer);
 
-  if (result == -1)
+  if (result == -2)
+  {
+    printf("\n\n\t\t\t\tInvalid choice '%c'! Please enter s, p, or z.\n", you);
+    return 1;
+  }
+  else if (result == -1)
   {
     printf("\n\n\t\t\t\tGame Draw!\n");
   }
@@ -96,7 +87,7 @@ int main()
   {
     printf("\n\n\t\t\t\tOh! You have lost the game!\n");
   }
-  printf("\t\t\t\tYOu choose : %c and Computer choose : %c\n", you, computer);
+  printf("\t\t\t\tYou chose : %c and Computer chose : %c\n", you, computer);
 
   return 0;
 }

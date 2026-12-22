@@ -30,7 +30,7 @@ void addRecord()
   printf("Enter ID: ");
   scanf("%d", &newRecord.id);
   printf("Enter Name: ");
-  scanf("%s", newRecord.name);
+  scanf("%49s", newRecord.name);
   printf("Enter 1 for Present or 0 for Absent: ");
   scanf("%d", &newRecord.isPresent);
   records[recordCount++] = newRecord;
@@ -107,7 +107,19 @@ int main()
     printf("4. Delete Record\n");
     printf("5. Exit\n");
     printf("Enter your choice: ");
-    scanf("%d", &choice);
+    if (scanf("%d", &choice) != 1)
+    {
+      if (feof(stdin))
+      {
+        break;
+      }
+      int c;
+      while ((c = getchar()) != '\n' && c != EOF)
+      {
+      }
+      printf("Invalid input. Please enter a number.\n");
+      continue;
+    }
     switch (choice)
     {
     case 1:

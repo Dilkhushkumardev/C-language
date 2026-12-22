@@ -78,6 +78,11 @@ void printBoard()
 int movePlayer(int currentPlayer, int roll)
 {
   int newPosition = currentPlayer + roll;
+  if (newPosition > 100)
+  {
+    return currentPlayer; // Player cannot move beyond square 100
+  }
+
   // Define the positions of snakes and ladders on the
   // board
   int snakesAndLadders[101];
@@ -122,7 +127,11 @@ int main()
     printf(
         "\nPlayer %d, press Enter to roll the die...",
         currentPlayer);
-    getchar(); // Wait for the player to press Enter
+    int ch = getchar(); // Wait for the player to press Enter
+    if (ch == EOF)
+    {
+      break;
+    }
     int roll = rollDie();
     printf("You rolled a %d.\n", roll);
 

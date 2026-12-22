@@ -30,7 +30,19 @@ int main()
     printf("4. Display Accounts\n");
     printf("5. Exit\n");
     printf("Enter your choice: ");
-    scanf("%d", &choice);
+    if (scanf("%d", &choice) != 1)
+    {
+      if (feof(stdin))
+      {
+        break;
+      }
+      int c;
+      while ((c = getchar()) != '\n' && c != EOF)
+      {
+      }
+      printf("Invalid input! Please enter a number.\n");
+      continue;
+    }
 
     switch (choice)
     {
@@ -59,6 +71,12 @@ int main()
 
 void createAccount(struct BankAccount *accounts, int *count)
 {
+  if (*count >= 100)
+  {
+    printf("Account limit reached! Cannot create more accounts.\n");
+    return;
+  }
+
   printf("Enter Account Number: ");
   scanf("%d", &accounts[*count].account_no);
   getchar(); // Consume the newline character left by scanf
@@ -69,6 +87,11 @@ void createAccount(struct BankAccount *accounts, int *count)
 
   printf("Enter Initial Deposit Amount: ");
   scanf("%f", &accounts[*count].balance);
+  if (accounts[*count].balance < 0)
+  {
+    printf("Initial balance cannot be negative. Setting balance to 0.00.\n");
+    accounts[*count].balance = 0;
+  }
 
   (*count)++;
   printf("Account created successfully!\n");
@@ -87,6 +110,11 @@ void deposit(struct BankAccount *accounts, int count)
     {
       printf("Enter Amount to Deposit: ");
       scanf("%f", &amount);
+      if (amount <= 0)
+      {
+        printf("Invalid deposit amount!\n");
+        return;
+      }
       accounts[i].balance += amount;
       printf("Amount deposited successfully! New Balance: %.2f\n", accounts[i].balance);
       return;
@@ -109,7 +137,11 @@ void withdraw(struct BankAccount *accounts, int count)
     {
       printf("Enter Amount to Withdraw: ");
       scanf("%f", &amount);
-      if (amount > accounts[i].balance)
+      if (amount <= 0)
+      {
+        printf("Invalid withdrawal amount!\n");
+      }
+      else if (amount > accounts[i].balance)
       {
         printf("Insufficient balance!\n");
       }

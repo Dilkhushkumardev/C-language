@@ -92,6 +92,7 @@ Whether you are a university student preparing for semester practicals, a beginn
 - [📚 Curriculum & Topics Covered](#curriculum--topics-covered)
 - [📂 Repository Structure](#repository-structure)
 - [⚡ How to Compile & Run](#how-to-compile--run)
+- [🎮 Mini Projects](#mini-projects)
 - [💡 Featured Coding Exercises](#featured-coding-exercises)
 - [🛠️ Recommended Setup (VS Code)](#recommended-setup-vs-code)
 - [🤝 Contributing](#contributing)
@@ -121,6 +122,7 @@ Whether you are a university student preparing for semester practicals, a beginn
 | **12** | **Dynamic Memory & Files** | `malloc`, `calloc`, `realloc`, `free`, File I/O (`fopen`, `fprintf`, `fscanf`, `fclose`) | [`C_Programming/`](./C_Programming/) |
 | **13** | **Practical Lab Questions** | Real-world academic lab assignments and structured evaluation questions | [`practical_question.c/`](./practical_question.c/) |
 | **14** | **Practice Problem Sets** | Logic-building questions, mathematical puzzles, and interview challenges | [`practice _question.c/`](./practice%20_question.c/) |
+| **15** | **Mini Projects** | Interactive console games & CLI management systems | [`Project/`](./Project/) |
 
 </details>
 
@@ -151,6 +153,12 @@ Whether you are a university student preparing for semester practicals, a beginn
 │   ├── 📄 practice_question_01.c
 │   ├── 📄 practice_question_21.c
 │   └── ...
+├── 📁 Project/                # Real-world C mini-projects & interactive CLI apps
+│   ├── 📄 Project_1.c         # Stone, Paper, Scissor Game
+│   ├── 📄 Project_2.c         # Snake and Ladder Game
+│   ├── 📄 Project_3.c         # Attendance Monitoring System
+│   └── 📄 Project_4.c         # Bank Management System
+├── 📄 .gitignore              # Ignored temporary build and editor artifacts
 ├── 📄 compile_flags.txt       # Clangd and language server configuration
 ├── 📄 LICENSE                 # MIT Open Source License
 └── 📄 README.md               # Repository documentation & guide
@@ -200,6 +208,19 @@ clang -Wall -std=c11 C_Programming/Question_1.c -o Question_1
   ```bash
   ./Question_1
   ```
+
+---
+
+## 🎮 Mini Projects
+
+Explore complete interactive C applications inside the [`Project/`](./Project/) directory:
+
+| Project | File | Description |
+|:---:|:---|:---|
+| **01** | [`Project_1.c`](./Project/Project_1.c) | **Stone, Paper, Scissor Game** — Classic player vs. computer game using `rand()` |
+| **02** | [`Project_2.c`](./Project/Project_2.c) | **Snake and Ladder Game** — Two-player board game with dynamic 10×10 board rendering |
+| **03** | [`Project_3.c`](./Project/Project_3.c) | **Attendance Monitoring System** — Menu-driven CRUD app using arrays of `struct` |
+| **04** | [`Project_4.c`](./Project/Project_4.c) | **Bank Management System** — Account creation, deposit, withdrawal, and balance display |
 
 ---
 
